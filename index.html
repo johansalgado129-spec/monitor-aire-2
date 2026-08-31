@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#eef7ff" />
+  <meta name="description" content="Presentación web completa del proyecto Monitor de Calidad del Aire — Electiva I Python." />
+  <title>Monitor de Calidad del Aire — Presentación</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div><div class="ambient ambient-b" aria-hidden="true"></div>
+  <header class="deckbar">
+    <button class="brand" data-go="0" aria-label="Ir a la portada"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 30c-4.4 0-8-3.4-8-7.6 0-3.8 3-7 6.9-7.5C10.6 9.5 15.7 6 21.4 6c6.9 0 12.8 5.2 13.5 11.8 5 .2 9.1 4 9.1 8.8 0 4.9-4.2 8.9-9.4 8.9H10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M12 37c7-4 15-4 24 0M15 42c5-2.7 11-2.7 18 0" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></span><span><strong>Monitor de Calidad del Aire</strong><small>Electiva I · Python</small></span></button>
+    <div class="deckbar-actions"><button id="menuBtn" class="icon-btn" aria-label="Abrir índice" title="Índice (M)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button id="notesBtn" class="icon-btn" aria-label="Mostrar notas" title="Notas (N)"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></button><button id="fullscreenBtn" class="icon-btn" aria-label="Pantalla completa" title="Pantalla completa (F)"><svg viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></button></div>
+  </header>
+  <main class="deck" id="deck" aria-live="polite"><section class="slide cover" data-title="Portada" data-notes="Presenten el proyecto como un aplicativo web en Python que toma datos de OpenAQ, los procesa y los convierte en información más entendible. Aclaren que corresponde al primer corte y que no usa sensores propios.">
+<div class="cover-grid">
+  <div class="cover-copy">
+    <span class="eyebrow">Proyecto de aula · Primer corte</span>
+    <h1>Monitor de<br><span>Calidad del Aire</span></h1>
+    <p class="lead">Aplicativo web en Python para consultar, interpretar, visualizar y registrar información de calidad del aire en ciudades colombianas.</p>
+    <div class="people">
+      <div><span>Integrantes</span><strong>Santiago Nicolás López López</strong><strong>Johan Stwee Salgado Rodríguez</strong></div>
+      <div><span>Asignatura</span><strong>Electiva I - Python</strong><strong>Universidad ECCI · 2026</strong></div>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="air-orb orb-main"><span>AQI</span></div>
+    <div class="air-orb orb-pm">PM2.5</div><div class="air-orb orb-no">NO₂</div><div class="air-orb orb-o3">O₃</div>
+    <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div>
+    <div class="floating-card card-a"><small>Fuente</small><b>OpenAQ</b></div>
+    <div class="floating-card card-b"><small>Backend</small><b>Python</b></div>
+    <div class="floating-card card-c"><small>Salida</small><b>Web + CSV</b></div>
+  </div>
+</div>
+</section>
+
+<section class="slide " data-title="Introducción y justificación" data-notes="La calidad del aire suele expresarse con concentraciones y unidades difíciles de interpretar. El enfoque web permite usar la solución desde cualquier navegador, mientras Python sigue realizando el procesamiento en el servidor. No se requieren sensores propios.">
+<div class="slide-head compact"><span class="kicker">01 · Contexto</span><h2>¿Por qué un aplicativo web para calidad del aire?</h2></div>
+<div class="detail-grid two">
+  <article class="detail-card card-3d"><span class="label">Situación</span><h3>Datos técnicos difíciles de leer</h3><p>PM2.5, NO₂ y O₃ suelen presentarse como concentraciones, unidades y periodos de medición que requieren contexto para una persona no especializada.</p></article>
+  <article class="detail-card card-3d"><span class="label">Propuesta</span><h3>Consulta e interpretación en un mismo lugar</h3><p>El aplicativo reúne selección de ciudad, mediciones, interpretación, gráfica e historial desde una interfaz web clara.</p></article>
+  <article class="detail-card"><span class="label">Enfoque técnico</span><h3>Python permanece en el núcleo</h3><p>El navegador funciona como interfaz; el servidor en Python consume OpenAQ, valida los datos, calcula referencias, genera gráficas y registra el historial.</p></article>
+  <article class="detail-card"><span class="label">Viabilidad</span><h3>Sin sensores ni dispositivos propios</h3><p>El proyecto utiliza datos abiertos de una fuente externa, por lo que el trabajo se concentra en API REST, procesamiento, POO, visualización y almacenamiento.</p></article>
+</div>
+</section>
+
+<section class="slide " data-title="Problemática" data-notes="El problema central no es la ausencia de datos. El problema es que un usuario común puede encontrar una medición, pero no saber cómo interpretarla. El sistema busca dar contexto sin reemplazar alertas oficiales ni emitir diagnósticos.">
+<div class="slide-head"><span class="kicker">02 · Caso de negocio</span><h2>El dato existe; lo difícil es convertirlo en una lectura útil</h2><p>Una concentración aislada no siempre permite entender de inmediato el nivel de preocupación que representa.</p></div>
+<div class="problem-layout">
+  <div class="big-quote card-3d"><span class="quote-mark">“</span><p>El problema no es la ausencia de datos, sino la falta de una experiencia sencilla que los organice y los traduzca a una lectura entendible.</p></div>
+  <div class="stack-list">
+    <article class="info-card"><span class="num">01</span><div><h3>Información por estaciones</h3><p>Las fuentes manejan ubicaciones, contaminantes, unidades y periodos de medición.</p></div></article>
+    <article class="info-card"><span class="num">02</span><div><h3>Poco contexto para el usuario</h3><p>Ver un valor de PM2.5 no indica por sí solo qué grado de atención requiere.</p></div></article>
+    <article class="info-card"><span class="num">03</span><div><h3>Necesidad de interpretación</h3><p>Se requiere presentar el nivel, la clasificación aplicable y una referencia comprensible.</p></div></article>
+  </div>
+</div>
+</section>
+
+<section class="slide " data-title="Objetivos" data-notes="Expliquen el objetivo general y luego los seis objetivos específicos. Destaquen que AQI EPA y valores guía OMS se presentan de forma separada y que el visitante no necesita usar una consola.">
+<div class="slide-head compact"><span class="kicker">03 · Objetivos</span><h2>Qué queremos construir</h2></div>
+<div class="objective-card card-3d"><span>Objetivo general</span><h3>Desarrollar un aplicativo web en Python que permita consultar, interpretar, visualizar y registrar información de calidad del aire de ciudades colombianas a partir de datos disponibles en OpenAQ.</h3></div>
+<div class="pill-grid six">
+  <div class="feature-pill"><b>01</b><span>Consumir OpenAQ API v3 para PM2.5, NO₂ y O₃.</span></div>
+  <div class="feature-pill"><b>02</b><span>Calcular AQI EPA cuando unidad y periodo sean compatibles.</span></div>
+  <div class="feature-pill"><b>03</b><span>Mostrar por separado la referencia frente a guías OMS.</span></div>
+  <div class="feature-pill"><b>04</b><span>Diseñar una interfaz web clara, adaptable y sin consola.</span></div>
+  <div class="feature-pill"><b>05</b><span>Generar visualizaciones con Matplotlib y alertas.</span></div>
+  <div class="feature-pill"><b>06</b><span>Registrar, consultar y descargar el historial CSV.</span></div>
+</div>
+</section>
+
+<section class="slide " data-title="Solución y beneficios" data-notes="La solución tiene backend Python y frontend web. El servidor consulta OpenAQ, procesa JSON, normaliza, clasifica y registra. Entre los beneficios están centralizar la consulta, facilitar la lectura y dejar una arquitectura que pueda evolucionar.">
+<div class="slide-head compact"><span class="kicker">04 · Solución propuesta</span><h2>Una capa web sencilla sobre un procesamiento técnico</h2></div>
+<div class="solution-split">
+  <article class="solution-card"><h3>Cómo funcionará</h3><ol class="number-list"><li>El visitante selecciona una ciudad.</li><li>Python consulta OpenAQ desde el servidor.</li><li>Se valida contaminante, unidad, fecha y periodo.</li><li>Se calcula AQI EPA cuando corresponde y se contrasta OMS por separado.</li><li>Se muestran resultados, gráfica, alerta e historial.</li></ol></article>
+  <article class="solution-card benefits"><h3>Beneficios esperados</h3><ul class="check-list"><li>Centralizar consulta e interpretación.</li><li>Reducir la dificultad de leer concentraciones sin contexto.</li><li>Acceder desde computador, tableta o teléfono.</li><li>Conservar un historial útil para análisis posteriores.</li><li>Aplicar Python a un problema real.</li><li>Dejar una base escalable para futuras versiones.</li></ul></article>
+</div>
+</section>
+
+<section class="slide " data-title="Restricciones y consideraciones" data-notes="Aquí están las ocho restricciones definidas en el documento. Destaquen especialmente la dependencia de OpenAQ, la protección de la API key, la validación previa a cualquier clasificación y que los visitantes no crean cuenta.">
+<div class="slide-head compact"><span class="kicker">05 · Restricciones</span><h2>Condiciones que delimitan la primera versión</h2></div><div class="compact-grid"><article class="compact-item"><b>R-01</b><div><h3>Dependencia de OpenAQ</h3><p>Si no hay cobertura o datos, el sistema debe informarlo sin inventar información.</p></div></article><article class="compact-item"><b>R-02</b><div><h3>API key de OpenAQ</h3><p>La clave se mantiene en el servidor mediante variable de entorno o mecanismo equivalente.</p></div></article><article class="compact-item"><b>R-03</b><div><h3>Unidades y periodos</h3><p>Antes de calcular AQI/OMS se valida contaminante, unidad y tiempo de promediación.</p></div></article><article class="compact-item"><b>R-04</b><div><h3>Sin sensores propios</h3><p>La calidad y oportunidad de las mediciones dependen de las fuentes integradas en OpenAQ.</p></div></article><article class="compact-item"><b>R-05</b><div><h3>Historial inicial en CSV</h3><p>En un despliegue permanente convendría migrar a base de datos o almacenamiento persistente.</p></div></article><article class="compact-item"><b>R-06</b><div><h3>Calendario académico</h3><p>Las funciones se priorizan por entregas y las mejoras avanzadas quedan para versiones posteriores.</p></div></article><article class="compact-item"><b>R-07</b><div><h3>Información orientativa</h3><p>No reemplaza alertas oficiales de autoridades ambientales ni recomendaciones médicas.</p></div></article><article class="compact-item"><b>R-08</b><div><h3>Sin cuentas para visitantes</h3><p>El visitante no inicia sesión; solo existe un acceso administrativo restringido.</p></div></article></div>
+</section>
+
+<section class="slide " data-title="Alcance incluido" data-notes="Esta es la lista de funciones que sí forman parte de la primera versión. Se diseñó para que la profesora vea con claridad qué van a desarrollar realmente.">
+<div class="slide-head compact"><span class="kicker">06 · Alcance</span><h2>Incluido en la primera versión</h2></div>
+<div class="scope-list visual-checks"><div><span>✓</span><p>Aplicativo web accesible desde navegador con backend en Python.</p></div><div><span>✓</span><p>Selección de ciudad o ubicación disponible.</p></div><div><span>✓</span><p>Consumo de OpenAQ API v3 desde el servidor.</p></div><div><span>✓</span><p>Consulta de PM2.5, NO₂ y O₃ cuando existan datos compatibles.</p></div><div><span>✓</span><p>Valor, unidad, fecha y fuente de cada medición.</p></div><div><span>✓</span><p>Cálculo de AQI EPA cuando sea técnicamente válido.</p></div><div><span>✓</span><p>Comparación separada con valores guía OMS.</p></div><div><span>✓</span><p>Gráficas con Matplotlib y alertas visuales.</p></div><div><span>✓</span><p>Registro, consulta y descarga del historial CSV.</p></div></div>
+</section>
+
+<section class="slide " data-title="Fuera del alcance inicial" data-notes="Aclaren qué no se va a construir en esta fase. Esto evita que se interprete que el sistema tendrá funcionalidades que no están planeadas, especialmente cuentas de usuario o una aplicación móvil nativa.">
+<div class="slide-head compact"><span class="kicker">07 · Alcance</span><h2>Lo que dejamos para versiones posteriores</h2></div>
+<div class="scope-list visual-crosses"><div><span>—</span><p>Sensores o dispositivos físicos propios.</p></div><div><span>—</span><p>Pronósticos de contaminación mediante inteligencia artificial.</p></div><div><span>—</span><p>Diagnósticos médicos o recomendaciones personalizadas de salud.</p></div><div><span>—</span><p>Aplicación móvil nativa Android/iOS.</p></div><div><span>—</span><p>Registro de usuarios, cuentas personales, perfiles o login para visitantes.</p></div><div><span>—</span><p>Notificaciones push, mensajes SMS o correos automáticos.</p></div><div><span>—</span><p>Cobertura garantizada para todas las ciudades del país.</p></div></div>
+<div class="security-note"><b>Importante:</b> el acceso administrativo es independiente y restringido; no implica crear cuentas públicas.</div>
+</section>
+
+<section class="slide " data-title="Actores" data-notes="Hay dos actores humanos: Usuario visitante y Administrador. OpenAQ aparece como sistema externo, no como tipo de usuario. El visitante usa funciones públicas sin registro; el administrador entra por una ruta restringida.">
+<div class="slide-head compact"><span class="kicker">08 · Actores</span><h2>Dos actores humanos y un sistema externo</h2></div>
+<div class="actor-grid">
+  <article class="actor-card visitor card-3d"><div class="avatar">UV</div><h3>Usuario visitante</h3><p>Consulta sin crear cuenta, registrarse ni iniciar sesión.</p><div class="chips"><span>Consultar</span><span>Interpretar</span><span>Gráficas</span><span>Historial</span><span>CSV</span></div></article>
+  <article class="actor-card admin card-3d"><div class="avatar">AD</div><h3>Administrador</h3><p>Acceso restringido para revisar y mantener el historial del prototipo.</p><div class="chips"><span>Revisar historial</span><span>Limpiar con confirmación</span></div></article>
+  <article class="actor-card external card-3d"><div class="avatar">API</div><h3>OpenAQ</h3><p>Sistema externo que suministra las mediciones públicas.</p><div class="chips"><span>API v3</span><span>JSON</span><span>Fuente de datos</span></div></article>
+</div>
+</section>
+
+<section class="slide " data-title="Flujo de información" data-notes="Recorran el flujo de izquierda a derecha. La consulta inicia en el navegador, pasa al backend, llega a OpenAQ, se procesa y vuelve al usuario. Si la consulta es válida, además se registra en CSV.">
+<div class="slide-head compact"><span class="kicker">09 · Arquitectura</span><h2>Flujo general de información</h2></div>
+<div class="flow-board">
+  <div class="flow-node primary"><span>1</span><h3>Navegador</h3><p>Ciudad seleccionada</p></div><div class="flow-arrow">→</div>
+  <div class="flow-node"><span>2</span><h3>Backend Python</h3><p>Valida y coordina</p></div><div class="flow-arrow">→</div>
+  <div class="flow-node api"><span>3</span><h3>OpenAQ API</h3><p>Mediciones públicas</p></div><div class="flow-arrow">→</div>
+  <div class="flow-node"><span>4</span><h3>AQI / OMS</h3><p>Interpreta por separado</p></div><div class="flow-arrow">→</div>
+  <div class="flow-node success"><span>5</span><h3>Salida</h3><p>Resultados + gráfica + CSV</p></div>
+</div>
+<div class="tech-band"><div><span class="dot"></span><strong>Matplotlib</strong><small>Visualización</small></div><div><span class="dot"></span><strong>CSV</strong><small>Historial</small></div><div><span class="dot"></span><strong>Vista admin</strong><small>Mantenimiento</small></div><div><span class="dot"></span><strong>Trazabilidad</strong><small>Fecha + fuente</small></div></div>
+</section>
+
+<section class="slide " data-title="Requerimientos funcionales 1/2" data-notes="No es necesario leerlos palabra por palabra; expliquen que los requerimientos convierten el alcance en funciones verificables. Destaquen los de prioridad alta y cómo se relacionan con consulta, interpretación, errores y acceso administrativo.">
+<div class="slide-head compact"><span class="kicker">11 · Requerimientos funcionales</span><h2>RF · Parte 1 de 2</h2></div><div class="req-dense-grid"><article class="req-row"><div><b>RF-01</b><span class="priority alta">Alta</span></div><h3>Seleccionar ciudad</h3><p>Seleccionar o buscar una ciudad o ubicación de Colombia disponible.</p></article><article class="req-row"><div><b>RF-02</b><span class="priority alta">Alta</span></div><h3>Consumir OpenAQ</h3><p>Solicitudes a API v3 usando la clave configurada de forma segura.</p></article><article class="req-row"><div><b>RF-03</b><span class="priority alta">Alta</span></div><h3>Obtener mediciones</h3><p>Recuperar PM2.5, NO₂ y O₃ disponibles para la consulta.</p></article><article class="req-row"><div><b>RF-04</b><span class="priority alta">Alta</span></div><h3>Mostrar metadatos</h3><p>Mostrar valor, unidad, fecha/hora, ubicación/estación y fuente.</p></article><article class="req-row"><div><b>RF-05</b><span class="priority alta">Alta</span></div><h3>Calcular AQI EPA</h3><p>Calcular AQI en contaminantes y periodos compatibles.</p></article><article class="req-row"><div><b>RF-06</b><span class="priority alta">Alta</span></div><h3>Comparar con OMS</h3><p>Mostrar una referencia OMS separada cuando sea compatible.</p></article><article class="req-row"><div><b>RF-07</b><span class="priority alta">Alta</span></div><h3>Presentar alertas</h3><p>Destacar niveles de precaución con color y texto.</p></article></div>
+</section>
+
+<section class="slide " data-title="Requerimientos funcionales 2/2" data-notes="No es necesario leerlos palabra por palabra; expliquen que los requerimientos convierten el alcance en funciones verificables. Destaquen los de prioridad alta y cómo se relacionan con consulta, interpretación, errores y acceso administrativo.">
+<div class="slide-head compact"><span class="kicker">12 · Requerimientos funcionales</span><h2>RF · Parte 2 de 2</h2></div><div class="req-dense-grid"><article class="req-row"><div><b>RF-08</b><span class="priority media">Media</span></div><h3>Generar gráficas</h3><p>Generar al menos una gráfica con Matplotlib.</p></article><article class="req-row"><div><b>RF-09</b><span class="priority media">Media</span></div><h3>Guardar historial</h3><p>Guardar fecha, ciudad, contaminantes y referencia en CSV.</p></article><article class="req-row"><div><b>RF-10</b><span class="priority media">Media</span></div><h3>Consultar historial</h3><p>Mostrar registros del más reciente al más antiguo.</p></article><article class="req-row"><div><b>RF-11</b><span class="priority media">Media</span></div><h3>Descargar historial</h3><p>Permitir descargar el archivo CSV disponible.</p></article><article class="req-row"><div><b>RF-12</b><span class="priority alta">Alta</span></div><h3>Gestionar errores</h3><p>Informar falta de datos, error API o clasificación no válida.</p></article><article class="req-row"><div><b>RF-13</b><span class="priority alta">Alta</span></div><h3>Acceso administrativo</h3><p>Vista restringida con credenciales configuradas; sin registro público.</p></article><article class="req-row"><div><b>RF-14</b><span class="priority media">Media</span></div><h3>Gestionar historial admin</h3><p>Revisar y limpiar historial con confirmación previa.</p></article></div>
+</section>
+
+<section class="slide " data-title="Requerimientos no funcionales 1/2" data-notes="Estos requerimientos describen cómo debe comportarse el producto. En la sustentación destaquen adaptabilidad, seguridad, privacidad, trazabilidad y acceso administrativo protegido.">
+<div class="slide-head compact"><span class="kicker">13 · Requerimientos no funcionales</span><h2>RNF · Parte 1 de 2</h2></div><div class="req-dense-grid"><article class="req-row nonf"><div><b>RNF-01</b><span class="priority alta">Alta</span></div><h3>Usabilidad</h3><p>Consulta en pocos pasos y textos comprensibles para usuarios no técnicos.</p></article><article class="req-row nonf"><div><b>RNF-02</b><span class="priority alta">Alta</span></div><h3>Adaptabilidad</h3><p>Interfaz para computador, tableta y teléfono.</p></article><article class="req-row nonf"><div><b>RNF-03</b><span class="priority alta">Alta</span></div><h3>Seguridad</h3><p>La API key nunca queda expuesta en el navegador.</p></article><article class="req-row nonf"><div><b>RNF-04</b><span class="priority media">Media</span></div><h3>Rendimiento</h3><p>Buscar respuesta cercana a 5 s o informar estado/falla.</p></article><article class="req-row nonf"><div><b>RNF-05</b><span class="priority media">Media</span></div><h3>Compatibilidad</h3><p>Funcionamiento en navegadores recientes de uso común.</p></article><article class="req-row nonf"><div><b>RNF-06</b><span class="priority alta">Alta</span></div><h3>Mantenibilidad</h3><p>Código modular: datos, clasificación, historial, gráficos e interfaz.</p></article></div>
+</section>
+
+<section class="slide " data-title="Requerimientos no funcionales 2/2" data-notes="Estos requerimientos describen cómo debe comportarse el producto. En la sustentación destaquen adaptabilidad, seguridad, privacidad, trazabilidad y acceso administrativo protegido.">
+<div class="slide-head compact"><span class="kicker">14 · Requerimientos no funcionales</span><h2>RNF · Parte 2 de 2</h2></div><div class="req-dense-grid"><article class="req-row nonf"><div><b>RNF-07</b><span class="priority alta">Alta</span></div><h3>Trazabilidad</h3><p>Conservar fecha de medición y fuente.</p></article><article class="req-row nonf"><div><b>RNF-08</b><span class="priority media">Media</span></div><h3>Accesibilidad básica</h3><p>Alertas con texto y etiquetas además del color.</p></article><article class="req-row nonf"><div><b>RNF-09</b><span class="priority alta">Alta</span></div><h3>Privacidad</h3><p>No pedir datos personales ni cuentas a visitantes.</p></article><article class="req-row nonf"><div><b>RNF-10</b><span class="priority alta">Alta</span></div><h3>Disponibilidad</h3><p>Manejar de forma controlada interrupciones de OpenAQ.</p></article><article class="req-row nonf"><div><b>RNF-11</b><span class="priority alta">Alta</span></div><h3>Control de acceso admin</h3><p>Proteger vista administrativa y credenciales.</p></article></div>
+</section>
+
+<section class="slide visual-slide" data-title="Matriz de historias de usuario" data-notes="La matriz está diligenciada en el Excel entregable. Son cuatro historias principales y cada una tiene cuatro escenarios de aceptación. En las próximas diapositivas aparecen completas para que puedan sustentarlas.">
+<div class="slide-head mini"><span class="kicker">15 · Historias de usuario</span><h2>Matriz completa del proyecto</h2></div>
+<figure class="media-frame matrix"><img src="assets/historias-usuario.png" alt="Matriz de historias de usuario y criterios de aceptación" loading="lazy"><figcaption>4 historias · 16 escenarios de aceptación · prioridades Alta y Media</figcaption></figure>
+</section>
+
+<section class="slide " data-title="HU-MA-001" data-notes="Esta historia tiene prioridad Alta. Lean primero el enunciado Como–Necesito–Para y luego expliquen los cuatro escenarios de aceptación. Los criterios permiten verificar si la funcionalidad realmente está terminada.">
+<div class="slide-head mini"><span class="kicker">16 · Historia de usuario</span><h2>HU-MA-001 · Prioridad Alta</h2></div>
+<div class="story-statement"><span>Como usuario visitante</span><strong>Necesito seleccionar una ciudad colombiana y consultar la información disponible sobre su calidad del aire</strong><em>Con la finalidad de conocer de forma sencilla las condiciones ambientales reportadas para esa ciudad</em></div>
+<div class="scenarios-grid"><article class="scenario"><header><span>1</span><h3>Consulta con información disponible</h3></header><p><b>Contexto:</b> La ciudad tiene mediciones recientes disponibles en OpenAQ</p><p><b>Cuando:</b> el usuario presiona Consultar</p><p><b>Entonces:</b> el sistema muestra valores, fecha de medición, unidad y fuente.</p></article><article class="scenario"><header><span>2</span><h3>Ciudad sin mediciones disponibles</h3></header><p><b>Contexto:</b> No existen mediciones para la ciudad o criterio consultado</p><p><b>Cuando:</b> el usuario realiza la consulta</p><p><b>Entonces:</b> el sistema informa que no hay datos y no inventa valores.</p></article><article class="scenario"><header><span>3</span><h3>Falla de comunicación con la fuente</h3></header><p><b>Contexto:</b> OpenAQ no responde o existe un error de conexión</p><p><b>Cuando:</b> el sistema intenta obtener mediciones</p><p><b>Entonces:</b> se muestra un mensaje comprensible y la opción de volver a intentar.</p></article><article class="scenario"><header><span>4</span><h3>Nueva consulta</h3></header><p><b>Contexto:</b> El usuario ya tiene resultados visibles</p><p><b>Cuando:</b> selecciona otra ciudad y consulta</p><p><b>Entonces:</b> se actualiza la información y se registra la nueva consulta en el historial.</p></article></div>
+</section>
+
+<section class="slide " data-title="HU-MA-002" data-notes="Esta historia tiene prioridad Alta. Lean primero el enunciado Como–Necesito–Para y luego expliquen los cuatro escenarios de aceptación. Los criterios permiten verificar si la funcionalidad realmente está terminada.">
+<div class="slide-head mini"><span class="kicker">17 · Historia de usuario</span><h2>HU-MA-002 · Prioridad Alta</h2></div>
+<div class="story-statement"><span>Como usuario visitante</span><strong>Necesito interpretar las mediciones de PM2.5, NO₂ y O₃ mediante categorías y alertas fáciles de entender</strong><em>Con la finalidad de identificar rápidamente si los niveles reportados requieren mayor precaución</em></div>
+<div class="scenarios-grid"><article class="scenario"><header><span>1</span><h3>Clasificación mediante AQI</h3></header><p><b>Contexto:</b> La medición tiene unidad y periodo necesarios para la metodología</p><p><b>Cuando:</b> el sistema procesa el contaminante</p><p><b>Entonces:</b> calcula y muestra la categoría AQI EPA junto con el valor utilizado.</p></article><article class="scenario"><header><span>2</span><h3>Referencia frente a la OMS</h3></header><p><b>Contexto:</b> Existe una guía OMS compatible con contaminante y periodo</p><p><b>Cuando:</b> el sistema presenta el resultado</p><p><b>Entonces:</b> muestra la referencia OMS por separado y no como categoría AQI.</p></article><article class="scenario"><header><span>3</span><h3>Nivel que requiere alerta</h3></header><p><b>Contexto:</b> El resultado queda en una categoría de riesgo definida</p><p><b>Cuando:</b> se muestra la consulta</p><p><b>Entonces:</b> el sistema destaca una alerta visible y una recomendación general de precaución.</p></article><article class="scenario"><header><span>4</span><h3>Información insuficiente</h3></header><p><b>Contexto:</b> Unidad, periodo o medición no permiten clasificar con validez</p><p><b>Cuando:</b> el sistema procesa los datos</p><p><b>Entonces:</b> muestra la medición e indica que no puede realizar una clasificación confiable.</p></article></div>
+</section>
+
+<section class="slide " data-title="HU-MA-003" data-notes="Esta historia tiene prioridad Media. Lean primero el enunciado Como–Necesito–Para y luego expliquen los cuatro escenarios de aceptación. Los criterios permiten verificar si la funcionalidad realmente está terminada.">
+<div class="slide-head mini"><span class="kicker">18 · Historia de usuario</span><h2>HU-MA-003 · Prioridad Media</h2></div>
+<div class="story-statement"><span>Como usuario visitante</span><strong>Necesito visualizar gráficamente los resultados y consultar el historial de las búsquedas realizadas</strong><em>Con la finalidad de comparar la información consultada y conservar un registro para revisarlo después</em></div>
+<div class="scenarios-grid"><article class="scenario"><header><span>1</span><h3>Generación de gráfica</h3></header><p><b>Contexto:</b> La consulta contiene una o más mediciones válidas</p><p><b>Cuando:</b> el usuario abre la visualización</p><p><b>Entonces:</b> se genera una gráfica con contaminantes, valores y unidades claramente identificados.</p></article><article class="scenario"><header><span>2</span><h3>Registro de la consulta</h3></header><p><b>Contexto:</b> Una consulta finaliza correctamente</p><p><b>Cuando:</b> el sistema muestra resultados</p><p><b>Entonces:</b> se guarda fecha, ciudad, contaminantes disponibles y nivel de referencia calculado.</p></article><article class="scenario"><header><span>3</span><h3>Consulta del historial</h3></header><p><b>Contexto:</b> Existen registros guardados</p><p><b>Cuando:</b> el usuario entra a Historial</p><p><b>Entonces:</b> se muestran las consultas de la más reciente a la más antigua.</p></article><article class="scenario"><header><span>4</span><h3>Descarga del historial</h3></header><p><b>Contexto:</b> Existe al menos un registro</p><p><b>Cuando:</b> el usuario selecciona Descargar</p><p><b>Entonces:</b> se genera un CSV con la información almacenada.</p></article></div>
+</section>
+
+<section class="slide " data-title="HU-MA-004" data-notes="Esta historia tiene prioridad Media. Lean primero el enunciado Como–Necesito–Para y luego expliquen los cuatro escenarios de aceptación. Los criterios permiten verificar si la funcionalidad realmente está terminada.">
+<div class="slide-head mini"><span class="kicker">19 · Historia de usuario</span><h2>HU-MA-004 · Prioridad Media</h2></div>
+<div class="story-statement"><span>Como administrador del sistema</span><strong>Necesito acceder a una vista restringida para revisar y gestionar el historial del aplicativo</strong><em>Con la finalidad de mantener control sobre la información almacenada durante la operación</em></div>
+<div class="scenarios-grid"><article class="scenario"><header><span>1</span><h3>Acceso administrativo válido</h3></header><p><b>Contexto:</b> Las credenciales están configuradas correctamente</p><p><b>Cuando:</b> el administrador ingresa credenciales</p><p><b>Entonces:</b> el sistema permite acceso al panel y muestra las opciones disponibles.</p></article><article class="scenario"><header><span>2</span><h3>Acceso administrativo no válido</h3></header><p><b>Contexto:</b> Las credenciales no corresponden a las configuradas</p><p><b>Cuando:</b> se intenta acceder al panel</p><p><b>Entonces:</b> se niega el acceso sin revelar información sensible.</p></article><article class="scenario"><header><span>3</span><h3>Revisión del historial</h3></header><p><b>Contexto:</b> Existen consultas almacenadas</p><p><b>Cuando:</b> el administrador abre mantenimiento</p><p><b>Entonces:</b> se muestran los registros para revisión sin requerir cuentas de visitantes.</p></article><article class="scenario"><header><span>4</span><h3>Limpieza del historial</h3></header><p><b>Contexto:</b> El administrador necesita limpiar registros</p><p><b>Cuando:</b> selecciona la opción correspondiente</p><p><b>Entonces:</b> el sistema solicita confirmación y solo elimina después de confirmarla.</p></article></div>
+</section>
+
+<section class="slide visual-slide" data-title="Diagrama de casos de uso" data-notes="Expliquen el recorrido público y el administrativo. El visitante consulta, interpreta, ve gráficas, historial y descarga CSV. El administrador gestiona el historial. OpenAQ es un sistema externo relacionado con la consulta.">
+<div class="slide-head mini"><span class="kicker">20 · UML</span><h2>Diagrama de casos de uso</h2></div><figure class="media-frame white"><img src="assets/diagrama-casos-uso.png" alt="Diagrama de casos de uso" loading="lazy"><figcaption>Usuario visitante · Administrador · OpenAQ como sistema externo</figcaption></figure>
+</section>
+
+<section class="slide " data-title="Especificaciones de casos de uso 1/2" data-notes="Estas especificaciones complementan el diagrama. Cada caso de uso tiene actor, precondición, flujo normal, flujo alternativo y poscondición. Resuman el recorrido principal y un escenario alternativo.">
+<div class="slide-head compact"><span class="kicker">21 · Especificaciones</span><h2>Casos de uso · Parte 1 de 2</h2></div><div class="case-grid"><article class="case-card"><span>CU-01</span><h3>Consultar calidad del aire</h3><p><b>Actor:</b> Usuario visitante + OpenAQ</p><p><b>Flujo normal:</b> Selecciona ciudad → backend consulta OpenAQ → valida → presenta mediciones.</p><p><b>Alternativo:</b> Sin datos: informa. Falla de API: error controlado y reintento.</p></article><article class="case-card"><span>CU-02</span><h3>Interpretar mediciones</h3><p><b>Actor:</b> Usuario visitante</p><p><b>Flujo normal:</b> Verifica unidad/periodo → calcula AQI cuando aplica → compara OMS → presenta categoría y advertencia.</p><p><b>Alternativo:</b> Si no es clasificable, conserva el valor original e informa la limitación.</p></article><article class="case-card"><span>CU-03</span><h3>Visualizar gráfica</h3><p><b>Actor:</b> Usuario visitante</p><p><b>Flujo normal:</b> Prepara datos → Matplotlib genera la gráfica → muestra etiquetas, valores y unidades.</p><p><b>Alternativo:</b> Si hay un solo contaminante lo grafica; si no hay datos válidos, no genera gráfica vacía.</p></article></div>
+</section>
+
+<section class="slide " data-title="Especificaciones de casos de uso 2/2" data-notes="Estas especificaciones complementan el diagrama. Cada caso de uso tiene actor, precondición, flujo normal, flujo alternativo y poscondición. Resuman el recorrido principal y un escenario alternativo.">
+<div class="slide-head compact"><span class="kicker">22 · Especificaciones</span><h2>Casos de uso · Parte 2 de 2</h2></div><div class="case-grid"><article class="case-card"><span>CU-04</span><h3>Consultar historial</h3><p><b>Actor:</b> Usuario visitante</p><p><b>Flujo normal:</b> Lee CSV → ordena por fecha descendente → muestra la tabla.</p><p><b>Alternativo:</b> Sin registros: estado vacío; error de lectura: mensaje sin bloquear la consulta principal.</p></article><article class="case-card"><span>CU-05</span><h3>Descargar historial CSV</h3><p><b>Actor:</b> Usuario visitante</p><p><b>Flujo normal:</b> Abre Historial → Descargar CSV → servidor prepara archivo → navegador inicia descarga.</p><p><b>Alternativo:</b> Sin registros: se deshabilita la opción o se informa que no hay archivo disponible.</p></article><article class="case-card"><span>CU-06</span><h3>Gestionar historial</h3><p><b>Actor:</b> Administrador</p><p><b>Flujo normal:</b> Ingresa a administración → valida credenciales → revisa registros → opcionalmente limpia con confirmación.</p><p><b>Alternativo:</b> Credenciales inválidas: niega acceso; errores de lectura/escritura se manejan de forma controlada.</p></article></div>
+</section>
+
+<section class="slide visual-slide" data-title="Diagrama de clases" data-notes="Expliquen que el diagrama organiza la solución orientada a objetos y separa responsabilidades. La idea es evitar concentrar toda la lógica en un solo archivo y facilitar los cambios durante la segunda entrega.">
+<div class="slide-head mini"><span class="kicker">23 · Diseño orientado a objetos</span><h2>Diagrama de clases</h2></div><figure class="media-frame white"><img src="assets/diagrama-clases.png" alt="Diagrama de clases" loading="lazy"><figcaption>Clases, atributos, operaciones y relaciones principales del prototipo</figcaption></figure>
+</section>
+
+<section class="slide visual-slide" data-title="Mockup de la página principal" data-notes="La página principal concentra la acción central: seleccionar una ciudad y consultar. Luego muestra PM2.5, NO₂, O₃, resumen, gráfica, fecha, fuente y aviso informativo.">
+<div class="slide-head mini"><span class="kicker">24 · Mockups</span><h2>Página principal</h2></div><figure class="media-frame mock"><img src="assets/mockup-inicio.png" alt="Mockup página principal" loading="lazy"><figcaption>Consulta directa · contaminantes · resumen · gráfica · trazabilidad</figcaption></figure>
+</section>
+
+<section class="slide visual-slide" data-title="Mockup de resultados" data-notes="La vista de resultados separa la medición original, el AQI EPA y la referencia OMS. Esta separación es intencional para que el usuario no confunda metodologías distintas.">
+<div class="slide-head mini"><span class="kicker">25 · Mockups</span><h2>Resultados de la consulta</h2></div><figure class="media-frame portrait"><img src="assets/mockup-resultados.png" alt="Mockup resultados" loading="lazy"><figcaption>Medición de la fuente · AQI EPA · referencia OMS · alerta general</figcaption></figure>
+</section>
+
+<section class="slide visual-slide" data-title="Mockup del historial" data-notes="El historial se ordena desde el registro más reciente. Desde esta sección el visitante puede revisar información, descargar el CSV o regresar a una nueva consulta.">
+<div class="slide-head mini"><span class="kicker">26 · Mockups</span><h2>Historial de consultas</h2></div><figure class="media-frame mock"><img src="assets/mockup-historial.png" alt="Mockup historial" loading="lazy"><figcaption>Fecha · ciudad · contaminantes · nivel · descarga CSV</figcaption></figure>
+</section>
+
+<section class="slide " data-title="Características del sistema" data-notes="Resuman las cuatro características definidas: funcionalidad, usabilidad, gestión de información y diseño de páginas. Destaquen que no se recopilan datos personales de visitantes.">
+<div class="slide-head compact"><span class="kicker">27 · Características</span><h2>Cómo esperamos que se comporte el producto</h2></div>
+<div class="quad-grid">
+  <article class="metric-card"><span>01</span><h3>Funcionalidad</h3><p>Consulta, validación, clasificación, gráfica e historial en un solo flujo.</p></article>
+  <article class="metric-card"><span>02</span><h3>Usabilidad</h3><p>Pocos pasos, mensajes claros y diferenciación entre “sin datos” y “falla de API”.</p></article>
+  <article class="metric-card"><span>03</span><h3>Gestión de información</h3><p>Ubicación, contaminante, concentración, unidad, fecha, categoría e historial; sin datos personales del visitante.</p></article>
+  <article class="metric-card"><span>04</span><h3>Diseño de páginas</h3><p>Inicio para consultar, resultados para interpretar, historial para revisar y administración separada.</p></article>
+</div>
+</section>
+
+<section class="slide " data-title="Metodología Scrum" data-notes="El equipo utilizará una adaptación académica de Scrum. La primera entrega define; la segunda implementa; la tercera integra, prueba y ajusta. Las historias y requerimientos funcionan como backlog.">
+<div class="slide-head compact"><span class="kicker">28 · Metodología</span><h2>Desarrollo iterativo con Scrum</h2></div>
+<div class="timeline">
+  <article class="phase active"><span>Entrega 1</span><h3>Definir y diseñar</h3><p>Caso de negocio, alcance, requerimientos, historias de usuario, especificaciones, UML y mockups.</p><div class="status">Primer corte</div></article>
+  <div class="timeline-line"></div>
+  <article class="phase"><span>Entrega 2</span><h3>Construir</h3><p>Backend Python, OpenAQ API v3, flujo web, procesamiento y pruebas preliminares.</p></article>
+  <div class="timeline-line"></div>
+  <article class="phase"><span>Entrega 3</span><h3>Integrar y validar</h3><p>Gráficas, historial, usabilidad, pruebas finales y documentación técnica.</p></article>
+</div>
+</section>
+
+<section class="slide closing" data-title="Conclusiones" data-notes="Cierren con las ideas principales: Python permanece como núcleo, OpenAQ entrega concentraciones y no un AQI resuelto, OMS se presenta por separado, la navegación pública no requiere cuentas y el proyecto ya tiene una base para iniciar el desarrollo.">
+<div class="closing-wrap"><span class="eyebrow">Conclusiones</span><h2>La primera entrega deja definida la base para comenzar a programar.</h2>
+<div class="closing-points">
+  <div><b>Python es el núcleo</b><p>Consulta OpenAQ, valida, clasifica, grafica y almacena el historial.</p></div>
+  <div><b>Interpretación responsable</b><p>AQI EPA y valores guía OMS se presentan por separado y solo cuando los datos son compatibles.</p></div>
+  <div><b>Experiencia pública simple</b><p>El visitante consulta sin registrarse; el administrador queda separado para mantenimiento.</p></div>
+</div>
+<div class="thanks">Gracias <span>·</span> Preguntas</div>
+<div class="sources"><b>Referencias base:</b> OpenAQ API Docs · WHO Global Air Quality Guidelines (2021) · EPA AQI Breakpoints · Scrum Guide (2020)</div></div>
+</section></main>
+  <aside id="notesPanel" class="notes-panel" aria-hidden="true"><div class="notes-head"><strong>Notas de sustentación</strong><button id="closeNotes" aria-label="Cerrar notas">×</button></div><p id="notesText"></p></aside>
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"><div class="menu-card"><div class="menu-head"><div><span>Índice</span><h3>Presentación del proyecto</h3></div><button id="closeMenu" aria-label="Cerrar índice">×</button></div><div id="menuList" class="menu-list"></div></div></div>
+  <nav class="controls" aria-label="Navegación de diapositivas"><button id="prevBtn" class="nav-btn" aria-label="Diapositiva anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="progress-wrap"><div class="slide-count"><span id="currentNum">01</span><span class="slash">/</span><span id="totalNum">00</span></div><div class="progress-track"><span id="progressBar"></span></div></div><button id="nextBtn" class="nav-btn" aria-label="Siguiente diapositiva"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></nav>
+  <script src="app.js"></script>
+</body></html>
